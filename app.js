@@ -183,3 +183,13 @@ if (window.gsap && window.ScrollTrigger) {
     });
   });
 }
+
+// Close the mobile menu with the Escape key
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key === "Escape" &&
+    navContainer.classList.contains("menu-active")
+  ) {
+    hideLink();
+  }
+});
