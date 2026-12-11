@@ -51,3 +51,8 @@ I would want to focus more on creating a neat HTML Semantic Markups. Writing the
 - Made the slider and menu work with a keyboard
 - Improved text contrast and added reduced motion support
 - Used AI to help write code. Testing showed a blank flash between slides, so I changed the fade to a crossfade.
+
+  
+## LightHouse Test
+<img width="1600" height="836" alt="lighthouseTest1" src="https://github.com/user-attachments/assets/8a071b00-088e-4b58-92ce-5819acb75dd6" />
+<img width="1600" height="838" alt="lighthouseTest2" src="https://github.com/user-attachments/assets/2bdf750f-a742-43ab-aae0-449d47637f29" />
