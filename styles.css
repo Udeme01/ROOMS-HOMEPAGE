@@ -16,7 +16,7 @@ img {
 }
 
 p {
-  color: hsl(0, 0%, 63%);
+  color: hsl(0, 0%, 38%);
   font-size: 1.4rem;
   font-weight: 500;
 }
@@ -302,7 +302,6 @@ p {
 .slide-text-one p {
   line-height: 1.6;
   margin-bottom: 40px;
-  text-align: justify;
 }
 
 /* media query */
