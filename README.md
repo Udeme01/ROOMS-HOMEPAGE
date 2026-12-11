@@ -45,3 +45,9 @@ I would want to focus more on creating a neat HTML Semantic Markups. Writing the
 - Website - [Udeme Emmanuel](https://github.com/Udeme01)
 - Frontend Mentor - [@Udeme01](https://www.frontendmentor.io/profile/Udeme01)
 - Twitter - [@Udeme_01](https://twitter.com/Udeme_01)
+
+## 2026 upgrade
+- Added GSAP animations: hero entrance, slide crossfade and scroll reveal
+- Made the slider and menu work with a keyboard
+- Improved text contrast and added reduced motion support
+- Used AI to help write code. Testing showed a blank flash between slides, so I changed the fade to a crossfade.
