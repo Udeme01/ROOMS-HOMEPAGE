@@ -2,6 +2,9 @@
 
 This is a solution to the [Room homepage challenge on Frontend Mentor](https://www.frontendmentor.io/solutions/ecommerce-rooms-homepage-using-flexbox-and-grid-cHWanHYr3W). Frontend Mentor challenges help you improve your coding skills by building realistic projects. 
 
+<img width="1902" height="949" alt="{707D1B43-50E9-4B5A-8155-6EFA7D32850D}" src="https://github.com/user-attachments/assets/130e9c14-274e-44ed-9ff2-33ac8701ca79" />
+<img width="501" height="949" alt="{4A2F32E6-DA76-4C9D-9842-C454B8CD92EC}" src="https://github.com/user-attachments/assets/de657fd4-e79d-423f-b389-8a3694bafed4" />
+
 ## Table of contents
 
   - [The challenge](#the-challenge)
