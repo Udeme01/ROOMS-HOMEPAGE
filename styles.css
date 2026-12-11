@@ -426,3 +426,10 @@ p {
     padding: 8rem 4rem;
   }
 }
+
+.slide-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}

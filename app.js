@@ -114,9 +114,7 @@ if (window.gsap) {
   });
 }
 
-// Slide transition
-const slideParts = ".hero-img-one picture, #title, #info";
-
+// Slide transition (crossfade)
 function changeSlide() {
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -127,17 +125,31 @@ function changeSlide() {
     return;
   }
 
-  gsap.killTweensOf(slideParts);
+  const frame = document.querySelector(".hero-img-one");
+  frame.querySelectorAll(".slide-ghost").forEach((old) => old.remove());
 
-  gsap.to(slideParts, {
+  // Temporary copy of the current picture, placed on top
+  const ghost = document.createElement("img");
+  ghost.src = itemImageM.currentSrc;
+  ghost.alt = "";
+  ghost.className = "slide-ghost";
+  ghost.style.height = itemImageM.offsetHeight + "px";
+  frame.querySelector("picture").after(ghost);
+
+  showPerson();
+
+  gsap.to(ghost, {
     opacity: 0,
-    y: 0,
-    duration: 0.25,
-    onComplete: () => {
-      showPerson();
-      gsap.to(slideParts, { opacity: 1, duration: 0.5 });
-    },
+    duration: 0.6,
+    ease: "power1.inOut",
+    onComplete: () => ghost.remove(),
   });
+
+  gsap.fromTo(
+    "#title, #info",
+    { opacity: 0.2, y: 0 },
+    { opacity: 1, y: 0, duration: 0.5, overwrite: true },
+  );
 }
 
 // Load the slide images early so they're ready to fade in
