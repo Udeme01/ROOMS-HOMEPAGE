@@ -1,100 +1,113 @@
 // items & info reviews...
 const itemInfo = [
-    {
-        id: 1,
-        imgM: 'images/mobile-image-hero-1.jpg',
-        imgD: 'images/desktop-image-hero-1.jpg',
-        title: 'Discover innovative ways to decorate',
-        info: "We provide unmatched quality, comfort, and style for property owners across the country. Our experts combine form and function in bringing your vision to life. Create a room in your own style with our collection and make your property a reflection of you and what you love.",
-        alt: 'Describe this slide’s picture here',
-    },
-    {
-        id: 2,
-        imgM: 'images/mobile-image-hero-2.jpg',
-        imgD: 'images/desktop-image-hero-2.jpg',
-        title: 'We are available all across the globe',
-        info: "With stores all over the world, it's easy for you to find furniture for your home or place of business.Locally, we’re in most major cities throughout the country. Find the branch nearest you using our store locator. Any questions? Don't hesitate to contact us today."
-    },
-    {
-        id: 3,
-        imgM: 'images/mobile-image-hero-3.jpg',
-        imgD: 'images/desktop-image-hero-3.jpg',
-        title: 'Manufactured with the best materials',
-        info: "Our modern furniture store provide a high level of quality. Our company has invested in advanced technology to ensure that every product is made as perfect and as consistent as possible. With three decades of experience in this industry, we understand what customers want for their home and office."
-    },
+  {
+    id: 1,
+    imgM: "images/mobile-image-hero-1.jpg",
+    imgD: "images/desktop-image-hero-1.jpg",
+    title: "Discover innovative ways to decorate",
+    info: "We provide unmatched quality, comfort, and style for property owners across the country. Our experts combine form and function in bringing your vision to life. Create a room in your own style with our collection and make your property a reflection of you and what you love.",
+    alt: "Describe this slide’s picture here",
+  },
+  {
+    id: 2,
+    imgM: "images/mobile-image-hero-2.jpg",
+    imgD: "images/desktop-image-hero-2.jpg",
+    title: "We are available all across the globe",
+    info: "With stores all over the world, it's easy for you to find furniture for your home or place of business.Locally, we’re in most major cities throughout the country. Find the branch nearest you using our store locator. Any questions? Don't hesitate to contact us today.",
+  },
+  {
+    id: 3,
+    imgM: "images/mobile-image-hero-3.jpg",
+    imgD: "images/desktop-image-hero-3.jpg",
+    title: "Manufactured with the best materials",
+    info: "Our modern furniture store provide a high level of quality. Our company has invested in advanced technology to ensure that every product is made as perfect and as consistent as possible. With three decades of experience in this industry, we understand what customers want for their home and office.",
+  },
 ];
 
 // Get UI Variables...
 
 // nav variables for mobile...
-const openBtn = document.querySelector('.open-btn');
-const closeBtn = document.querySelector('.close-btn');
-const navContainer = document.querySelector('.nav-container');
+const openBtn = document.querySelector(".open-btn");
+const closeBtn = document.querySelector(".close-btn");
+const navContainer = document.querySelector(".nav-container");
 
-const itemImageM = document.getElementById('item-img-m');
-const itemImageD = document.getElementById('item-img-d');
-const titleText = document.getElementById('title');
-const infoText = document.getElementById('info');
+const itemImageM = document.getElementById("item-img-m");
+const itemImageD = document.getElementById("item-img-d");
+const titleText = document.getElementById("title");
+const infoText = document.getElementById("info");
 
-const prevBtn = document.getElementById('prev');
-const nextBtn = document.getElementById('next');
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
 
 // ***********EVENT LISTENERS*************
-openBtn.addEventListener('click', showLink);
-closeBtn.addEventListener('click', hideLink);
-nextBtn.addEventListener('click', nextItem);
-prevBtn.addEventListener('click', prevItem);
-
+openBtn.addEventListener("click", showLink);
+closeBtn.addEventListener("click", hideLink);
+nextBtn.addEventListener("click", nextItem);
+prevBtn.addEventListener("click", prevItem);
 
 // set starting item...
 let currentItem = 0;
 
 // Load Initial Item...
-window.addEventListener('DOMContentLoaded', function () {
-    showPerson();
+window.addEventListener("DOMContentLoaded", function () {
+  showPerson();
 });
 
 // show person based on currentItem/item function...
 function showPerson() {
-    const item = itemInfo[currentItem];
-    itemImageM.src = item['imgM'];
-    itemImageD.srcset = item['imgD'];
-    titleText.textContent = item['title'];
-    infoText.textContent = item['info'];
-    itemImageM.alt = item.alt;
-};
-
-
+  const item = itemInfo[currentItem];
+  itemImageM.src = item["imgM"];
+  itemImageD.srcset = item["imgD"];
+  titleText.textContent = item["title"];
+  infoText.textContent = item["info"];
+  itemImageM.alt = item.alt;
+}
 
 // *************FUNCTIONS****************
 // showLink function here...
 function showLink() {
-    navContainer.classList.add('menu-active');
-    openBtn.setAttribute('aria-expanded', 'true');
-    closeBtn.focus();
+  navContainer.classList.add("menu-active");
+  openBtn.setAttribute("aria-expanded", "true");
+  closeBtn.focus();
 }
 
 // hideLink function here...
 function hideLink() {
-    navContainer.classList.remove('menu-active');
-    openBtn.setAttribute('aria-expanded', 'false');
-    openBtn.focus();
+  navContainer.classList.remove("menu-active");
+  openBtn.setAttribute("aria-expanded", "false");
+  openBtn.focus();
 }
 
 // show next item...
 function nextItem() {
-    currentItem++;
-    if (currentItem > itemInfo.length - 1) {
-        currentItem = 0
-    }
-    showPerson();
+  currentItem++;
+  if (currentItem > itemInfo.length - 1) {
+    currentItem = 0;
+  }
+  showPerson();
 }
 
 // prev next item...
 function prevItem() {
-    currentItem--;
-    if (currentItem < 0) {
-        currentItem = itemInfo.length - 1;
-    }
-    showPerson();
+  currentItem--;
+  if (currentItem < 0) {
+    currentItem = itemInfo.length - 1;
+  }
+  showPerson();
+}
+
+// Hero entrance animation
+if (window.gsap) {
+  const mm = gsap.matchMedia();
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.from("#title, #info, .shop-now-btn", {
+      opacity: 0,
+      y: 30,
+      duration: 0.8,
+      ease: "power2.out",
+      stagger: 0.2,
+      clearProps: "all",
+    });
+  });
 }
