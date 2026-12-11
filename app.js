@@ -13,7 +13,7 @@ const itemInfo = [
     imgM: "images/mobile-image-hero-2.jpg",
     imgD: "images/desktop-image-hero-2.jpg",
     title: "We are available all across the globe",
-      info: "With stores all over the world, it's easy for you to find furniture for your home or place of business.Locally, we’re in most major cities throughout the country. Find the branch nearest you using our store locator. Any questions? Don't hesitate to contact us today.",
+    info: "With stores all over the world, it's easy for you to find furniture for your home or place of business.Locally, we’re in most major cities throughout the country. Find the branch nearest you using our store locator. Any questions? Don't hesitate to contact us today.",
     alt: "A white chair with a small table and a lamp",
   },
   {
@@ -21,7 +21,7 @@ const itemInfo = [
     imgM: "images/mobile-image-hero-3.jpg",
     imgD: "images/desktop-image-hero-3.jpg",
     title: "Manufactured with the best materials",
-      info: "Our modern furniture store provide a high level of quality. Our company has invested in advanced technology to ensure that every product is made as perfect and as consistent as possible. With three decades of experience in this industry, we understand what customers want for their home and office.",
+    info: "Our modern furniture store provide a high level of quality. Our company has invested in advanced technology to ensure that every product is made as perfect and as consistent as possible. With three decades of experience in this industry, we understand what customers want for their home and office.",
     alt: "A black chair in a room",
   },
 ];
@@ -146,3 +146,28 @@ const isDesktop = window.matchMedia("(min-width: 769px)").matches;
 itemInfo.forEach((item) => {
   new Image().src = isDesktop ? item.imgD : item.imgM;
 });
+
+// Scroll reveal for the about section
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.utils.toArray(".about-center > *").forEach((block, index) => {
+      gsap.from(block, {
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+        delay: index * 0.15,
+        ease: "power2.out",
+        clearProps: "all",
+        scrollTrigger: {
+          trigger: block,
+          start: "top 85%",
+          once: true,
+        },
+      });
+    });
+  });
+}
