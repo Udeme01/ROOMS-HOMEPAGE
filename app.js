@@ -5,7 +5,8 @@ const itemInfo = [
         imgM: 'images/mobile-image-hero-1.jpg',
         imgD: 'images/desktop-image-hero-1.jpg',
         title: 'Discover innovative ways to decorate',
-        info: "We provide unmatched quality, comfort, and style for property owners across the country. Our experts combine form and function in bringing your vision to life. Create a room in your own style with our collection and make your property a reflection of you and what you love."
+        info: "We provide unmatched quality, comfort, and style for property owners across the country. Our experts combine form and function in bringing your vision to life. Create a room in your own style with our collection and make your property a reflection of you and what you love.",
+        alt: 'Describe this slide’s picture here',
     },
     {
         id: 2,
@@ -50,28 +51,34 @@ let currentItem = 0;
 
 // Load Initial Item...
 window.addEventListener('DOMContentLoaded', function () {
-  showPerson();
+    showPerson();
 });
 
 // show person based on currentItem/item function...
 function showPerson() {
-  const item = itemInfo[currentItem];
+    const item = itemInfo[currentItem];
     itemImageM.src = item['imgM'];
     itemImageD.srcset = item['imgD'];
     titleText.textContent = item['title'];
     infoText.textContent = item['info'];
+    itemImageM.alt = item.alt;
 };
+
 
 
 // *************FUNCTIONS****************
 // showLink function here...
 function showLink() {
     navContainer.classList.add('menu-active');
+    openBtn.setAttribute('aria-expanded', 'true');
+    closeBtn.focus();
 }
 
 // hideLink function here...
 function hideLink() {
     navContainer.classList.remove('menu-active');
+    openBtn.setAttribute('aria-expanded', 'false');
+    openBtn.focus();
 }
 
 // show next item...

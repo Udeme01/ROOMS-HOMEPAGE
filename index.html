@@ -29,21 +29,24 @@
         <img class="logo" src="images/logo.svg" alt="logo" />
 
         <div class="nav-container">
-          <img
-            class="open-btn"
-            src="images/icon-hamburger.svg"
-            alt="icon-hamburger"
-          />
+          <button type="button" class="open-btn" aria-label="Open Menu" aria-expanded="false" aria-controls="nav-center">
+            <img
+              src="images/icon-hamburger.svg"
+              alt="icon-hamburger"
+            />
+          </button>
 
           <div class="nav-center">
-            <img
-              class="close-btn"
-              src="images/icon-close.svg"
-              alt="icon-close"
-            />
+            <button type="button" class="close-btn" aria-label="Close Menu" aria-expanded="true" aria-controls="nav-center">
+              <img
+                src="images/icon-close.svg"
+                alt="icon-close"
+              />
+            </button>
+
             <ul class="nav-list">
               <li class="nav-items active">
-                <a href="#">Home</a>
+                <a href="#" aria-current="page">Home</a>
               </li>
               <li class="nav-items">
                 <a href="#">Shop</a>
